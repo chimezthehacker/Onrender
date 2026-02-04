@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Marketplace | Newage Asset Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; background: #f1f5f9; }
+        #sidebar { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); background: #1e1b4b; }
+        .sidebar-closed { transform: translateX(-100%); }
+        .sidebar-open { transform: translateX(0); }
+        .glass-header { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.9); }
+        .feature-gradient { background: linear-gradient(135deg, #4338ca 0%, #7c3aed 100%); }
+        .stat-label { font-size: 9px; font-weight: 900; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.1em; }
+        .investment-card:hover { transform: translateY(-5px); border-color: #6366f1; }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- OVERLAY -->
+    <div id="overlay" class="fixed inset-0 bg-indigo-950/40 z-40 hidden" onclick="toggleSidebar()"></div>
+
+  <!-- SIDEBAR (Colourful Deep Indigo) -->
+<aside id="sidebar" class="fixed top-0 left-0 h-full w-64 text-indigo-100 z-50 sidebar-closed shadow-2xl">
+    <div class="p-6 flex flex-col h-full">
+        <div class="flex items-center justify-between mb-10">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center font-bold text-white">NO</div>
+                <span class="text-xl font-bold text-white tracking-tight">Newage Onrender</span>
+            </div>
+            <button onclick="toggleSidebar()" class="text-indigo-300 hover:text-white lg:hidden">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        
+        <nav class="space-y-2 flex-1">
+            <a href="https://newage.onrender.com" class="flex items-center space-x-3 p-3 rounded-xl bg-indigo-800/50 text-white font-medium shadow-sm">
+                <i class="fa-solid fa-house-chimney w-5 text-indigo-400"></i> <span>Dashboard</span>
+            </a>
+            <a href="https://portfolio.onrender.com" class="flex items-center space-x-3 p-3 rounded-xl hover:bg-indigo-800/30 text-indigo-200 hover:text-white transition">
+                <i class="fa-solid fa-briefcase w-5"></i> <span>Portfolio</span>
+            </a>
+            <a href="https://investment.onrender.com" class="flex items-center space-x-3 p-3 rounded-xl hover:bg-indigo-800/30 text-indigo-200 hover:text-white transition">
+                <i class="fa-solid fa-receipt w-5"></i> <span>Investment plans</span>
+            </a>
+            <a href="https://funding.onrender.com" class="flex items-center space-x-3 p-3 rounded-xl hover:bg-indigo-800/30 text-indigo-200 hover:text-white transition">
+                <i class="fa-solid fa-wallet w-5"></i> <span>Funding</span>
+            </a>
+            <a href="https://withdrawal.onrender.com" class="flex items-center space-x-3 p-3 rounded-xl hover:bg-indigo-800/30 text-indigo-200 hover:text-white transition">
+                <i class="fa-solid fa-money-bill-transfer w-5"></i> <span>Withdrawal</span>
+            </a>
+            <a href="https://transaction.onrender.com" class="flex items-center space-x-3 p-3 rounded-xl hover:bg-indigo-800/30 text-indigo-200 hover:text-white transition">
+                <i class="fa-solid fa-gem w-5"></i> <span>Transaction</span>
+            </a>
+        </nav>
+
+        <div class="pt-6 border-t border-indigo-800/50">
+            <a href="https://wa.me/18128023489" class="flex items-center space-x-3 p-3 rounded-xl hover:bg-indigo-800/30 text-indigo-200 transition">
+                <i class="fa-solid fa-headset w-5"></i> <span>Support</span>
+            </a>
+            <a href="https://facebook.co" class="flex items-center space-x-3 p-3 rounded-xl hover:bg-red-500/20 text-red-400 transition mt-2">
+                <i class="fa-solid fa-power-off w-5"></i> <span>Log Out</span>
+            </a>
+        </div>
+    </div>
+</aside>
+    <!-- HEADER -->
+    <header class="sticky top-0 glass-header border-b border-slate-200 z-30 lg:ml-64">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center">
+                <button onclick="toggleSidebar()" class="p-2 text-indigo-600 hover:bg-indigo-50 rounded-lg lg:hidden">
+                    <i class="fa-solid fa-bars-staggered text-xl"></i>
+                </button>
+                <span class="ml-4 font-black text-slate-900 text-lg uppercase tracking-tight">Investment Marketplace</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex flex-col items-end leading-none">
+                    <span class="stat-label">Market Status</span>
+                    <span class="text-[10px] font-bold text-emerald-500">OPEN • LIVE DATA</span>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-violet-500 text-white flex items-center justify-center font-bold text-xs">user</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="lg:ml-64 min-h-screen pb-20">
+        <main class="max-w-7xl mx-auto p-4 md:p-8">
+
+            <!-- HERO SECTION -->
+            <div class="mb-10 p-10 rounded-[3rem] feature-gradient text-white relative overflow-hidden shadow-2xl shadow-indigo-200">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="bg-white/20 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">Premium Opportunities</span>
+                    <h1 class="text-4xl md:text-5xl font-black mt-4 leading-tight">Diversify into <br><span class="text-indigo-200 italic">Tomorrow's Capital.</span></h1>
+                    <p class="mt-4 text-indigo-100 text-sm max-w-md">Access verified institutional grade investments across high-yield crypto markets, global infrastructure, and sustainable energy projects.</p>
+                </div>
+                <i class="fa-solid fa-vault absolute right-[-20px] bottom-[-20px] text-[15rem] opacity-10 rotate-12"></i>
+            </div>
+
+            <!-- FILTER TABS -->
+            <div class="flex flex-wrap gap-2 mb-10 overflow-x-auto pb-2">
+                <button class="px-6 py-2.5 bg-indigo-600 text-white text-xs font-black rounded-full shadow-lg shadow-indigo-100 uppercase">All Assets</button>
+                <button class="px-6 py-2.5 bg-white text-slate-500 text-xs font-black rounded-full border border-slate-200 hover:border-indigo-300 transition uppercase">Equities</button>
+                <button class="px-6 py-2.5 bg-white text-slate-500 text-xs font-black rounded-full border border-slate-200 hover:border-indigo-300 transition uppercase">Digital Assets</button>
+                <button class="px-6 py-2.5 bg-white text-slate-500 text-xs font-black rounded-full border border-slate-200 hover:border-indigo-300 transition uppercase">Energy & Infrastructure</button>
+            </div>
+
+            <!-- INVESTMENT GRID -->
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                
+                <!-- FEATURED 1: CRYPTO -->
+                <div class="investment-card bg-white rounded-[2.5rem] border border-slate-200 p-8 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-6 right-6">
+                        <span class="bg-indigo-50 text-indigo-600 text-[10px] font-black px-3 py-1 rounded-full uppercase">Top Featured</span>
+                    </div>
+                    <div class="w-14 h-14 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600 mb-6">
+                        <i class="fa-solid fa-chart-pie text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-slate-900">Multi-Asset Crypto Fund</h3>
+                    <p class="text-xs text-slate-500 mt-2 leading-relaxed">High-frequency algorithmic trading targeting top 20 crypto assets by market cap.</p>
+                    
+                    <div class="grid grid-cols-2 gap-y-6 mt-8">
+                        <div><p class="stat-label">Min. Investment</p><p class="text-sm font-black">$500</p></div>
+                        <div><p class="stat-label">Expected ROI</p><p class="text-sm font-black text-emerald-500">22.4% APR</p></div>
+                        <div><p class="stat-label">Risk Profile</p><p class="text-sm font-black text-orange-500">MODERATE</p></div>
+                        <div><p class="stat-label">Liquidity</p><p class="text-sm font-black uppercase">Instant (24h)</p></div>
+                    </div>
+
+                    <div class="mt-8 pt-8 border-t border-slate-100 flex items-center justify-between">
+                        <div class="flex flex-col">
+                            <span class="stat-label">Total Developed</span>
+                            <span class="text-sm font-black">$128.4M</span>
+                        </div>
+                        <div class="flex -space-x-2">
+                            <div class="w-7 h-7 rounded-full bg-slate-200 border-2 border-white"></div>
+                            <div class="w-7 h-7 rounded-full bg-slate-300 border-2 border-white"></div>
+                            <span class="text-[10px] font-bold text-slate-400 pl-4">+4,200 Investors</span>
+                        </div>
+                    </div>
+                    <a href="https://funding.onrender.com" target="_blank" rel="noopener noreferrer">
+  <button class="w-full mt-8 py-4 bg-slate-900 text-white text-xs font-black uppercase rounded-2xl hover:bg-indigo-600 transition">
+    Activate plan
+  </button>
+</a>
+                </div>
+
+                <!-- FEATURED 2: FREE ENERGY -->
+                <div class="investment-card bg-white rounded-[2.5rem] border border-slate-200 p-8 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-6 right-6">
+                        <span class="bg-emerald-50 text-emerald-600 text-[10px] font-black px-3 py-1 rounded-full uppercase">Sustainable</span>
+                    </div>
+                    <div class="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600 mb-6">
+                        <i class="fa-solid fa-bolt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-slate-900">Solar Grid Infrastructure</h3>
+                    <p class="text-xs text-slate-500 mt-2 leading-relaxed">Direct equity in emerging solar farm developments across South East Asia and Europe.</p>
+                    
+                    <div class="grid grid-cols-2 gap-y-6 mt-8">
+                        <div><p class="stat-label">Min. Investment</p><p class="text-sm font-black">$5,000</p></div>
+                        <div><p class="stat-label">Expected ROI</p><p class="text-sm font-black text-emerald-500">14.8% APR</p></div>
+                        <div><p class="stat-label">Risk Profile</p><p class="text-sm font-black text-emerald-500">LOW</p></div>
+                        <div><p class="stat-label">Liquidity</p><p class="text-sm font-black uppercase">Monthly</p></div>
+                    </div>
+
+                    <div class="mt-8 pt-8 border-t border-slate-100 flex items-center justify-between">
+                        <div class="flex flex-col">
+                            <span class="stat-label">Total Developed</span>
+                            <span class="text-sm font-black">$450.0M</span>
+                        </div>
+                        <div class="flex -space-x-2">
+                            <div class="w-7 h-7 rounded-full bg-slate-200 border-2 border-white"></div>
+                            <div class="w-7 h-7 rounded-full bg-slate-300 border-2 border-white"></div>
+                            <span class="text-[10px] font-bold text-slate-400 pl-4">+1,850 Investors</span>
+                        </div>
+                    </div>
+                     <a href="https://funding.onrender.com" target="_blank" rel="noopener noreferrer">
+  <button class="w-full mt-8 py-4 bg-slate-900 text-white text-xs font-black uppercase rounded-2xl hover:bg-indigo-600 transition">
+    Activate plan
+  </button>
+</a>
+                </div>
+
+                <!-- 3: GLOBAL STOCKS -->
+                <div class="investment-card bg-white rounded-[2.5rem] border border-slate-200 p-8 transition-all duration-300 relative">
+                    <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600 mb-6">
+                        <i class="fa-solid fa-globe text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-slate-900">Blue-Chip Equity Index</h3>
+                    <p class="text-xs text-slate-500 mt-2 leading-relaxed">Managed exposure to top-tier S&P 500 tech stocks and global manufacturing giants.</p>
+                    
+                    <div class="grid grid-cols-2 gap-y-6 mt-8">
+                        <div><p class="stat-label">Min. Investment</p><p class="text-sm font-black">$1,000</p></div>
+                        <div><p class="stat-label">Expected ROI</p><p class="text-sm font-black text-emerald-500">11.2% APR</p></div>
+                        <div><p class="stat-label">Risk Profile</p><p class="text-sm font-black text-emerald-500">LOW</p></div>
+                        <div><p class="stat-label">Liquidity</p><p class="text-sm font-black uppercase">Daily</p></div>
+                    </div>
+
+                    <div class="mt-8 pt-8 border-t border-slate-100 flex items-center justify-between">
+                        <div class="flex flex-col">
+                            <span class="stat-label">Total Developed</span>
+                            <span class="text-sm font-black">$1.2B</span>
+                        </div>
+                        <div class="flex -space-x-2">
+                            <div class="w-7 h-7 rounded-full bg-slate-200 border-2 border-white"></div>
+                            <div class="w-7 h-7 rounded-full bg-slate-300 border-2 border-white"></div>
+                            <span class="text-[10px] font-bold text-slate-400 pl-4">+12,000 Investors</span>
+                        </div>
+                    </div>
+                     <a href="https://funding.onrender.com" target="_blank" rel="noopener noreferrer">
+  <button class="w-full mt-8 py-4 bg-slate-900 text-white text-xs font-black uppercase rounded-2xl hover:bg-indigo-600 transition">
+    Activate plan
+  </button>
+</a>
+                </div>
+
+                <!-- 4: INFRASTRUCTURE -->
+                <div class="investment-card bg-white rounded-[2.5rem] border border-slate-200 p-8 transition-all duration-300 relative">
+                    <div class="w-14 h-14 bg-orange-50 rounded-2xl flex items-center justify-center text-orange-600 mb-6">
+                        <i class="fa-solid fa-bridge text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-slate-900">Global Logistics Hubs</h3>
+                    <p class="text-xs text-slate-500 mt-2 leading-relaxed">Commercial real estate and transit hubs across key European trade routes.</p>
+                    
+                    <div class="grid grid-cols-2 gap-y-6 mt-8">
+                        <div><p class="stat-label">Min. Investment</p><p class="text-sm font-black">$10,000</p></div>
+                        <div><p class="stat-label">Expected ROI</p><p class="text-sm font-black text-emerald-500">9.5% APR</p></div>
+                        <div><p class="stat-label">Risk Profile</p><p class="text-sm font-black text-emerald-500">MINIMAL</p></div>
+                        <div><p class="stat-label">Liquidity</p><p class="text-sm font-black uppercase">Quarterly</p></div>
+                    </div>
+
+                    <div class="mt-8 pt-8 border-t border-slate-100 flex items-center justify-between">
+                        <div class="flex flex-col">
+                            <span class="stat-label">Total Developed</span>
+                            <span class="text-sm font-black">$890.0M</span>
+                        </div>
+                        <div class="flex -space-x-2">
+                            <div class="w-7 h-7 rounded-full bg-slate-200 border-2 border-white"></div>
+                            <span class="text-[10px] font-bold text-slate-400 pl-4">+950 Investors</span>
+                        </div>
+                    </div>
+                    <a href="https://funding.onrender.com" target="_blank" rel="noopener noreferrer">
+  <button class="w-full mt-8 py-4 bg-slate-900 text-white text-xs font-black uppercase rounded-2xl hover:bg-indigo-600 transition">
+    Activate plan
+  </button>
+</a>
+                </div>
+
+            </div>
+
+<!-- INVESTMENT PLANS GRID (FIXED ALIGNMENT & SPACING) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-10 items-center py-10">
+    
+    <!-- PLAN 1: RETAIL PLUS (EMERALD THEME) -->
+    <div class="glass-card p-8 rounded-[3rem] border-2 border-emerald-500/20 relative overflow-hidden bg-gradient-to-br from-slate-900 to-emerald-950/30 transition-all hover:border-emerald-500/40">
+        <p class="text-[10px] font-black text-emerald-400 uppercase tracking-[0.3em] mb-4">Starter Tier</p>
+        <h3 class="text-2xl font-extrabold mb-1 text-white">Retail Plus</h3>
+        
+        <div class="mt-4 flex items-baseline space-x-2">
+            <p class="text-4xl font-black text-white">8.5%</p>
+            <span class="text-xs text-slate-400 font-bold uppercase tracking-widest">ROI / Month</span>
+        </div>
+
+        <ul class="mt-8 space-y-4 text-sm text-slate-300">
+            <li class="flex items-center">
+                <div class="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center mr-3">
+                    <i class="fa-solid fa-check text-[10px] text-emerald-400"></i>
+                </div>
+                <span>Min: <b class="text-white">$100.00</b></span>
+            </li>
+            <li class="flex items-center">
+                <div class="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center mr-3">
+                    <i class="fa-solid fa-check text-[10px] text-emerald-400"></i>
+                </div>
+                <span>Max: <b class="text-white">$10,000.00</b></span>
+            </li>
+            <li class="flex items-center">
+                <div class="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center mr-3">
+                    <i class="fa-solid fa-check text-[10px] text-emerald-400"></i>
+                </div>
+                <span>24/7 Liquidity</span>
+            </li>
+        </ul>
+
+         <a href="https://funding.onrender.com" target="_blank" rel="noopener noreferrer">
+  <button class="w-full mt-8 py-4 bg-slate-900 text-white text-xs font-black uppercase rounded-2xl hover:bg-indigo-600 transition">
+    Activate plan
+  </button>
+</a>
+    </div>
+
+    <!-- PLAN 2: PROFESSIONAL (ELECTRIC INDIGO - FEATURED) -->
+    <div class="glass-card p-10 rounded-[3rem] border-2 border-indigo-400/40 relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-950 shadow-[0_20px_60px_-15px_rgba(79,70,229,0.4)] transform lg:scale-110 z-10">
+        <div class="absolute top-0 right-0 bg-gradient-to-l from-indigo-600 to-blue-500 text-white text-[9px] font-black px-6 py-2 rounded-bl-3xl uppercase tracking-widest shadow-lg">
+            Recommended
+        </div>
+
+        <p class="text-[10px] font-black text-indigo-400 uppercase tracking-[0.3em] mb-4">Growth Tier</p>
+        <h3 class="text-3xl font-extrabold mb-1 text-white">Professional</h3>
+        
+        <div class="mt-4 flex items-baseline space-x-2">
+            <p class="text-5xl font-black text-white">15.2%</p>
+            <span class="text-xs text-indigo-300/60 font-bold uppercase tracking-widest">ROI / Month</span>
+        </div>
+
+        <ul class="mt-8 space-y-4 text-sm text-slate-200">
+            <li class="flex items-center">
+                <div class="w-6 h-6 rounded-full bg-indigo-500/20 flex items-center justify-center mr-3">
+                    <i class="fa-solid fa-check text-xs text-indigo-400"></i>
+                </div>
+                <span>Min: <b class="text-white">$5,000.00</b></span>
+            </li>
+            <li class="flex items-center">
+                <div class="w-6 h-6 rounded-full bg-indigo-500/20 flex items-center justify-center mr-3">
+                    <i class="fa-solid fa-check text-xs text-indigo-400"></i>
+                </div>
+                <span>Dedicated Manager</span>
+            </li>
+            <li class="flex items-center">
+                <div class="w-6 h-6 rounded-full bg-indigo-500/20 flex items-center justify-center mr-3">
+                    <i class="fa-solid fa-check text-xs text-indigo-400"></i>
+                </div>
+                <span>Weekly Briefings</span>
+            </li>
+        </ul>
+
+        <a href="https://funding.onrender.com" target="_blank" rel="noopener noreferrer">
+  <button class="w-full mt-8 py-4 bg-slate-900 text-white text-xs font-black uppercase rounded-2xl hover:bg-indigo-600 transition">
+    Activate plan
+  </button>
+</a>
+    </div>
+
+    <!-- PLAN 3: INSTITUTIONAL (ROYAL FUCHSIA) -->
+    <div class="glass-card p-8 rounded-[3rem] border-2 border-fuchsia-500/30 relative overflow-hidden bg-gradient-to-br from-indigo-950 via-slate-900 to-fuchsia-950/40">
+        <p class="text-[10px] font-black text-fuchsia-400 uppercase tracking-[0.3em] mb-4">Elite Tier</p>
+        <h3 class="text-2xl font-extrabold mb-1 text-white">Institutional</h3>
+        
+        <div class="mt-4 flex items-baseline space-x-2">
+            <p class="text-4xl font-black bg-gradient-to-r from-white via-indigo-200 to-fuchsia-300 bg-clip-text text-transparent">24.0%</p>
+            <span class="text-xs text-slate-400 font-bold uppercase tracking-widest">ROI / Month</span>
+        </div>
+
+        <ul class="mt-8 space-y-4 text-sm text-slate-300">
+            <li class="flex items-center">
+                <i class="fa-solid fa-shield-check text-fuchsia-500 mr-3 text-lg"></i> 
+                <span>Min: <b class="text-white">$10,000</b></span>
+            </li>
+            <li class="flex items-center">
+                <i class="fa-solid fa-shield-check text-fuchsia-500 mr-3 text-lg"></i> 
+                <span>Legal Protection Fund</span>
+            </li>
+            <li class="flex items-center">
+                <i class="fa-solid fa-shield-check text-fuchsia-500 mr-3 text-lg"></i> 
+                <span>Priority Queuing</span>
+            </li>
+        </ul>
+
+        <a href="https://funding.onrender.com" target="_blank" rel="noopener noreferrer">
+  <button class="w-full mt-8 py-4 bg-slate-900 text-white text-xs font-black uppercase rounded-2xl hover:bg-indigo-600 transition">
+    Activate plan
+  </button>
+</a>
+    </div>
+
+</div>
+
+            <!-- TESTIMONIALS SECTION -->
+            <div class="mt-24">
+                <p class="text-center stat-label mb-10">Trusted by Global Capitalists</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-slate-50 p-8 rounded-[2rem] border border-slate-200">
+                        <div class="flex text-indigo-500 text-xs mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-xs italic text-slate-600 leading-relaxed">"The algorithmic crypto fund at Newage has outperformed my traditional hedge fund benchmarks for three quarters straight. Absolute professional transparency."</p>
+                        <div class="mt-6 flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-slate-300"></div>
+                            <div>
+                                <p class="text-xs font-black">Marcus V. Thorne</p>
+                                <p class="text-[10px] text-slate-400 font-bold uppercase">Private Family Office</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-8 rounded-[2rem] border border-slate-200">
+                        <div class="flex text-indigo-500 text-xs mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-xs italic text-slate-600 leading-relaxed">"Investing in the Solar Grid project was seamless. The quarterly liquidity reports and blockchain-verified entries give me peace of mind."</p>
+                        <div class="mt-6 flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-slate-300"></div>
+                            <div>
+                                <p class="text-xs font-black">Elena Rodriguez</p>
+                                <p class="text-[10px] text-slate-400 font-bold uppercase">Institutional Partner</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-8 rounded-[2rem] border border-slate-200">
+                        <div class="flex text-indigo-500 text-xs mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-xs italic text-slate-600 leading-relaxed">"Newage provides the diversification I couldn't find in traditional retail platforms. Their infrastructure bonds are a core part of my portfolio."</p>
+                        <div class="mt-6 flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-slate-300"></div>
+                            <div>
+                                <p class="text-xs font-black">Dr. Chen Wei</p>
+                                <p class="text-[10px] text-slate-400 font-bold uppercase">Venture Capitalist</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DISCLAIMER -->
+            <div class="mt-20 p-8 bg-white rounded-3xl border border-slate-200">
+                <h6 class="text-[10px] font-black text-slate-400 uppercase mb-4 tracking-widest">Risk Disclosure & Compliance</h6>
+                <p class="text-[10px] text-slate-400 leading-relaxed uppercase font-bold">
+                    Past performance is not indicative of future results. All investments involve risk, including the loss of principal. Infrastructure and Energy projects may have extended lock-up periods. Newage Asset Management is an ISO 27001 certified firm. Please consult with a financial advisor before committing capital.
+                </p>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('sidebar-closed');
+            document.getElementById('sidebar').classList.toggle('sidebar-open');
+            document.getElementById('overlay').classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
